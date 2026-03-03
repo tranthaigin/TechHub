@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app version="5.0" xmlns="https://jakarta.ee/xml/ns/jakartaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_5_0.xsd">
+    <!-- 1. Bộ lọc (Filter) để tự động set UTF-8 cho mọi request -->
+    <filter>
+        <filter-name>EncodingFilter</filter-name>
+        <filter-class>Utils.EncodingFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>EncodingFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+        <!-- Áp dụng cho mọi URL -->
+    </filter-mapping>
+    <!-- 2. Bộ lọc (Filter) Bảo mật (Chặn truy cập trang Admin) -->
+    <filter>
+        <filter-name>SecurityFilter</filter-name>
+        <filter-class>Utils.SecurityFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>SecurityFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+        <!-- Cũng áp dụng cho mọi URL -->
+    </filter-mapping>
+    <!-- 3. Khai báo 8 Servlet cũ -->
+    <servlet>
+        <servlet-name>ProductServlet</servlet-name>
+        <servlet-class>Controllers.ProductServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>CartServlet</servlet-name>
+        <servlet-class>Controllers.CartServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>CartItemServlet</servlet-name>
+        <servlet-class>Controllers.CartItemServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>OrderServlet</servlet-name>
+        <servlet-class>Controllers.OrderServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>UserServlet</servlet-name>
+        <servlet-class>Controllers.UserServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>LoginLogoutServlet</servlet-name>
+        <servlet-class>Controllers.LoginLogoutServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>AdminProductServlet</servlet-name>
+        <servlet-class>Controllers.AdminProductServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>AdminOrderServlet</servlet-name>
+        <servlet-class>Controllers.AdminOrderServlet</servlet-class>
+    </servlet>
+    <!-- 4. KHAI BÁO CHATBOT SERVLET MỚI (SỬA LỖI) -->
+    <!-- 5. Ánh xạ (Mapping) 8 Servlet cũ -->
+    <servlet-mapping>
+        <servlet-name>ProductServlet</servlet-name>
+        <url-pattern>/ProductServlet</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>CartServlet</servlet-name>
+        <url-pattern>/CartServlet</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>CartItemServlet</servlet-name>
+        <url-pattern>/CartItemServlet</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>OrderServlet</servlet-name>
+        <url-pattern>/OrderServlet</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>UserServlet</servlet-name>
+        <url-pattern>/UserServlet</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>LoginLogoutServlet</servlet-name>
+        <url-pattern>/LoginLogoutServlet</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>AdminProductServlet</servlet-name>
+        <url-pattern>/AdminProductServlet</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>AdminOrderServlet</servlet-name>
+        <url-pattern>/AdminOrderServlet</url-pattern>
+    </servlet-mapping>
+    <!-- 6. ÁNH XẠ CHATBOT SERVLET MỚI (SỬA LỖI) -->
+    <!-- 7. Cấu hình Session Timeout (30 phút) -->
+    <session-config>
+        <session-timeout>30</session-timeout>
+    </session-config>
+    <!-- 8. Cấu hình trang chủ mặc định -->
+    <welcome-file-list>
+        <welcome-file>ProductServlet</welcome-file>
+    </welcome-file-list>
+</web-app>

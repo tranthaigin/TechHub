@@ -1,0 +1,91 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css to edit this template
+*/
+/* 
+    Created on : Sep 22, 2025, 3:37:05 PM
+    Author     : quoct
+*/
+
+/*
+ * Tùy chỉnh Logo Navbar
+ */
+.navbar-brand {
+    padding-top: 0.25rem;    /* Giảm bớt khoảng đệm trên của logo */
+    padding-bottom: 0.25rem; /* Giảm bớt khoảng đệm dưới của logo */
+}
+
+.navbar-brand img {
+    max-height: 65px;  /* Đặt chiều cao tối đa cho logo là 45px */
+    width: auto;       /* Chiều rộng tự động để không bị méo */
+}
+/* =========================================================
+    CSS CHO TÌM KIẾM GỢI Ý (LIVE SEARCH)
+=========================================================
+*/
+
+/* 1. Bọc form tìm kiếm (để định vị cho hộp gợi ý) */
+.search-form-wrapper {
+    position: relative; /* Rất quan trọng: làm "mốc" cho hộp gợi ý */
+}
+
+/* 2. Hộp gợi ý (dropdown) */
+.suggestions-box {
+    display: none; /* Mặc định ẩn đi */
+    position: absolute;
+    top: 100%; /* Hiển thị ngay dưới thanh tìm kiếm */
+    left: 0;
+    right: 0;
+    z-index: 1000; /* Hiển thị đè lên trên nội dung khác */
+    background-color: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 0 0 0.375rem 0.375rem; /* Bo góc dưới */
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    max-height: 400px; /* Chiều cao tối đa, nếu nhiều quá sẽ có scroll */
+    overflow-y: auto;
+}
+
+/* 3. Từng mục gợi ý */
+.suggestion-item {
+    display: flex; /* Sắp xếp: [Ảnh] [Tên + Giá] */
+    align-items: center;
+    padding: 0.5rem 0.75rem;
+    text-decoration: none;
+    color: #212529; /* Màu chữ đen */
+    border-bottom: 1px solid #f8f9fa; /* Đường kẻ mờ */
+    background-color: #fff;
+    transition: background-color 0.15s ease-in-out;
+}
+
+/* 4. Hiệu ứng khi di chuột qua */
+.suggestion-item:hover {
+    background-color: #f8f9fa; /* Màu nền xám nhạt */
+    color: #0d6efd; /* Đổi màu chữ */
+}
+
+/* 5. Ảnh thumbnail bên trong */
+.suggestion-item img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    margin-right: 0.75rem;
+    border-radius: 0.25rem;
+}
+
+/* 6. Phần text (Tên + Giá) */
+.suggestion-item-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.suggestion-item-name {
+    font-weight: 500;
+    font-size: 0.9rem;
+    line-height: 1.2;
+}
+
+.suggestion-item-price {
+    font-size: 0.8rem;
+    color: #dc3545; /* Màu đỏ */
+    font-weight: bold;
+}
